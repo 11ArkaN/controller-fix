@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="ControllerFix_App.Pages.ProfilesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" Text="Profile" />
+
+        <Grid Grid.Row="1" ColumnSpacing="18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ActiveProfileHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Aktywny profil" />
+                    <ComboBox x:Name="ProfilesCombo" SelectionChanged="ProfilesCombo_SelectionChanged" />
+                    <TextBox x:Name="NewProfileName" Header="Nazwa" Text="Moj profil" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:Name="CreateProfileButton" Click="CreateProfile_Click" Content="Nowy z aktualnych" />
+                        <Button x:Name="ResetProfilesButton" Click="ResetProfiles_Click" Content="Reset" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="ValuesHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Wartosci" />
+                    <TextBlock x:Name="ProfileDetails" Style="{StaticResource MetricTextStyle}" Text="-" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

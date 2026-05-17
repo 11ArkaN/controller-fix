@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="ControllerFix_App.Pages.GlobalFixPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" Text="Globalny Fix" />
+
+        <Border Grid.Row="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+            <Grid ColumnSpacing="18" RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="6">
+                    <TextBlock x:Name="XInputLabelText" Style="{StaticResource MetricTextStyle}" Text="Pad XInput" />
+                    <TextBlock x:Name="XInputStatusText" Style="{StaticResource MetricTextStyle}" Text="Skanowanie" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock x:Name="HidHideLabelText" Style="{StaticResource MetricTextStyle}" Text="HidHide device" />
+                    <ComboBox x:Name="HidHideCombo" DisplayMemberPath="DisplayName" SelectionChanged="HidHideCombo_SelectionChanged" />
+                </StackPanel>
+
+                <ToggleSwitch x:Name="GlobalToggle" Grid.Column="2" Header="Aktywny" Toggled="GlobalToggle_Toggled" />
+
+                <TextBlock x:Name="DriverStatusText" Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource MetricTextStyle}" Text="-" TextWrapping="Wrap" />
+                <TextBlock x:Name="GlobalStatusText" Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource MetricTextStyle}" Text="Globalny fix wylaczony" TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="InstallDriversButton" Click="InstallDrivers_Click" Content="Zainstaluj sterowniki" />
+                <Button x:Name="RefreshButton" Click="Refresh_Click" Content="Odswiez" />
+                <Button Click="JoyCpl_Click" Content="joy.cpl" />
+            </StackPanel>
+
+            <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="SessionHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Sesja" />
+                    <TextBlock x:Name="EmergencyText" Style="{StaticResource MetricTextStyle}" Text="Emergency: View + Menu + Y przez 2 s" />
+                    <TextBlock x:Name="ProfileText" Style="{StaticResource MetricTextStyle}" Text="-" />
+                    <TextBlock x:Name="SelectedDeviceText" Style="{StaticResource MetricTextStyle}" Text="-" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Page>

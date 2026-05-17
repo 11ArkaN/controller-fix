@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ControllerFix.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ControllerFix.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

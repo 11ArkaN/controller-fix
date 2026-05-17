@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="ControllerFix_App.Pages.VibrationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" Text="Wibracje" />
+
+        <Grid Grid.Row="1" ColumnSpacing="16" RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="LeftMotorHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Lewy silnik" />
+                    <Slider x:Name="LeftMotorSlider" Minimum="0.1" Maximum="1" Value="0.65" StepFrequency="0.05" />
+                    <Button x:Name="LeftMotorButton" Click="LeftMotor_Click" Content="Test" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="RightMotorHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Prawy silnik" />
+                    <Slider x:Name="RightMotorSlider" Minimum="0.1" Maximum="1" Value="0.65" StepFrequency="0.05" />
+                    <Button x:Name="RightMotorButton" Click="RightMotor_Click" Content="Test" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="LeftTriggerHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Lewy trigger impulse" />
+                    <Slider x:Name="LeftTriggerSlider" Minimum="0.1" Maximum="1" Value="0.75" StepFrequency="0.05" />
+                    <Button x:Name="LeftTriggerButton" Click="LeftTrigger_Click" Content="Test" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="RightTriggerHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Prawy trigger impulse" />
+                    <Slider x:Name="RightTriggerSlider" Minimum="0.1" Maximum="1" Value="0.75" StepFrequency="0.05" />
+                    <Button x:Name="RightTriggerButton" Click="RightTrigger_Click" Content="Test" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <Button x:Name="PulseButton" Click="Pulse_Click" Content="Preset: puls" />
+            <Button x:Name="SweepButton" Click="Sweep_Click" Content="Preset: sweep" />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" Style="{StaticResource MetricTextStyle}" Text="Gotowy" />
+        </StackPanel>
+    </Grid>
+</Page>

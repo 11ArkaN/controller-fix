@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="ControllerFix_App.Pages.DeadzonePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="24" ColumnSpacing="20" RowSpacing="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock x:Name="TitleText" Style="{StaticResource TitleTextBlockStyle}" Text="Deadzone" />
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="14">
+                <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <TextBlock x:Name="LeftStickHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Lewy stick" />
+                        <TextBlock x:Name="LeftInnerValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="LeftInnerSlider" Minimum="0" Maximum="0.35" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                        <TextBlock x:Name="LeftOuterValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="LeftOuterSlider" Minimum="0" Maximum="0.15" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <TextBlock x:Name="RightStickHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Prawy stick" />
+                        <TextBlock x:Name="RightInnerValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="RightInnerSlider" Minimum="0" Maximum="0.35" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                        <TextBlock x:Name="RightOuterValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="RightOuterSlider" Minimum="0" Maximum="0.15" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                    </StackPanel>
+                </Border>
+
+                <Border Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+                    <StackPanel Spacing="12">
+                        <ToggleSwitch x:Name="CenterLockSwitch" Header="Blokada centrum" Toggled="CenterLockSwitch_Toggled" />
+                        <TextBlock x:Name="LeftCenterLockValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="LeftCenterLockSlider" Minimum="0.05" Maximum="0.65" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                        <TextBlock x:Name="RightCenterLockValue" Style="{StaticResource MetricTextStyle}" />
+                        <Slider x:Name="RightCenterLockSlider" Minimum="0.05" Maximum="0.65" StepFrequency="0.01" ValueChanged="Slider_ValueChanged" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <ToggleSwitch x:Name="RadialSwitch" Header="Radial" Toggled="RadialSwitch_Toggled" />
+                    <Button x:Name="AutoCalibrateButton" Click="AutoCalibrate_Click" Content="Auto-kalibracja" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Grid.Column="1" Padding="16" Background="{StaticResource PanelFillBrush}" BorderBrush="{StaticResource PanelStrokeBrush}" BorderThickness="1" CornerRadius="8">
+            <Grid RowSpacing="14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="PreviewHeaderText" Style="{StaticResource SubtitleTextBlockStyle}" Text="Podglad raw / filtered" />
+                <Grid Grid.Row="1" ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="LeftPreviewLabel" HorizontalAlignment="Center" Style="{StaticResource MetricTextStyle}" Text="Lewy" />
+                        <Canvas x:Name="LeftPreview" Width="220" Height="220">
+                            <Ellipse Width="220" Height="220" Stroke="{StaticResource PanelStrokeBrush}" StrokeThickness="2" />
+                            <Ellipse x:Name="LeftLockRing" Width="88" Height="88" Canvas.Left="66" Canvas.Top="66" Stroke="{StaticResource AccentWarnBrush}" StrokeThickness="2" Opacity="0.6" />
+                            <Ellipse x:Name="LeftRawDot" Width="12" Height="12" Fill="{StaticResource AccentWarnBrush}" />
+                            <Ellipse x:Name="LeftFilteredDot" Width="16" Height="16" Fill="{StaticResource AccentHotBrush}" />
+                        </Canvas>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock x:Name="RightPreviewLabel" HorizontalAlignment="Center" Style="{StaticResource MetricTextStyle}" Text="Prawy" />
+                        <Canvas x:Name="RightPreview" Width="220" Height="220">
+                            <Ellipse Width="220" Height="220" Stroke="{StaticResource PanelStrokeBrush}" StrokeThickness="2" />
+                            <Ellipse x:Name="RightLockRing" Width="88" Height="88" Canvas.Left="66" Canvas.Top="66" Stroke="{StaticResource AccentWarnBrush}" StrokeThickness="2" Opacity="0.6" />
+                            <Ellipse x:Name="RightRawDot" Width="12" Height="12" Fill="{StaticResource AccentWarnBrush}" />
+                            <Ellipse x:Name="RightFilteredDot" Width="16" Height="16" Fill="{StaticResource AccentHotBrush}" />
+                        </Canvas>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="CalibrationStatus" Grid.Row="2" Style="{StaticResource MetricTextStyle}" Text="Gotowy" />
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
